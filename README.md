@@ -27,6 +27,10 @@ Every engagement documented here follows the **Reporter Protocol**, emphasizing 
 | **[Knife](01-HackTheBox/Linux/Knife/Report.md)** | 🐧 | `Easy` | [The Poisoned Well](00-Mental-Models/The-Poisoned-Well.md) | [PHP Backdoor Rules](02-Detection-Engineering/PHP-Backdoor-UserAgentt.md) |
 | **[Netmon](01-HackTheBox/Windows/Netmon/Readme.md)** | 🪟 | `Easy` | [The Artifact Echo](00-Mental-Models/The-Artifact-Echo.md) | [PRTG RCE Rules](02-Detection-Engineering/Detection-PRTG-RCE.md) |
 | **[Flight](01-HackTheBox/Windows/Flight/Report.md)** | 🪟 | `Hard` | [The Watering Hole](00-Mental-Models/The-Watering-Hole-Principle.md) | [Flight Artifacts](02-Detection-Engineering/Detection-Flight-Artifacts.md) |
+| **[Staged](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Staged/WRITEUP.md)** | 🪟/🐧 | `Medium` | [The False Failure Paradox](00-Mental-Models/The-False-Failure-Paradox.md) | [PHP Backdoor Rules](02-Detection-Engineering/PHP-Backdoor-UserAgentt.md) |
+| **[Queued](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Queued/README.md)** | ☁️/🐧 | `Medium` | [The Artifact Echo](00-Mental-Models/The-Artifact-Echo.md) | [Universal FIM Rules](02-Detection-Engineering/Universal-FIM-Rules.md) |
+
+*HackSmarter Labs writeups are archived in [HackNotes](https://github.com/Sanka1pp/HackNotes). The Staged and Queued entries above link directly to their reports there.*
 
 ---
 
