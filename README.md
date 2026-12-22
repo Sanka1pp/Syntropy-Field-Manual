@@ -29,8 +29,9 @@ Every engagement documented here follows the **Reporter Protocol**, emphasizing 
 | **[Flight](01-HackTheBox/Windows/Flight/Report.md)** | 🪟 | `Hard` | [The Watering Hole](00-Mental-Models/The-Watering-Hole-Principle.md) | [Flight Artifacts](02-Detection-Engineering/Detection-Flight-Artifacts.md) |
 | **[Staged](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Staged/WRITEUP.md)** | 🪟/🐧 | `Medium` | [The Inherited Trust](00-Mental-Models/The-Inherited-Trust.md) | [Staged Artifacts](02-Detection-Engineering/Detection-Staged-Artifacts.md) |
 | **[Queued](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Queued/README.md)** | ☁️/🐧 | `Medium` | [The Ambient Credential](00-Mental-Models/The-Ambient-Credential.md) | [Queued Artifacts](02-Detection-Engineering/Detection-Queued-Artifacts.md) |
+| **[DarkHaven VDI](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/DarkHaven-VDI/WRITEUP.md)** | 🪟 | `Medium` | [The Permitted Exception](00-Mental-Models/The-Permitted-Exception.md) | [DarkHaven VDI Artifacts](02-Detection-Engineering/Detection-DarkHaven-VDI-Artifacts.md) |
 
-*HackSmarter Labs writeups are archived in [HackNotes](https://github.com/Sanka1pp/HackNotes). The Staged and Queued entries above link directly to their reports there.*
+*HackSmarter Labs writeups are archived in [HackNotes](https://github.com/Sanka1pp/HackNotes). The Staged, Queued, and DarkHaven VDI entries above link directly to their reports there.*
 
 ---
 
