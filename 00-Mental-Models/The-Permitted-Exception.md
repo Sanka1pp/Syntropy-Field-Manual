@@ -1,4 +1,4 @@
-| 📡 **[Mission Report](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/DarkHaven-VDI/WRITEUP.md)** | 🛡️ **[Detection Rules](../02-Detection-Engineering/Detection-DarkHaven-VDI-Artifacts.md)** |
+| 📡 **[Mission Report](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Kiosk/WRITEUP.md)** | 🛡️ **[Detection Rules](../02-Detection-Engineering/Detection-Kiosk-Artifacts.md)** |
 
 # Syntropy Mental Models | [54nK4lP3x3]
 
@@ -13,8 +13,8 @@ Deny-lists fail in a predictable way. The defender enumerates the threats they c
 
 The same shape repeats deeper in the stack. A service path without quotes is a formatting detail that nobody added to a threat list. A scheduled task that loads a plugin from a writable folder is a deployment convenience. A password policy that rejects the account name as a literal substring is a check that one character substitution gets past. Each one is an allowed behavior performing exactly what it was configured to do.
 
-### 2. Case Study: DarkHaven VDI
-In the [DarkHaven VDI operation](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/DarkHaven-VDI/WRITEUP.md), the chain was a sequence of permitted exceptions.
+### 2. Case Study: Kiosk
+In the [Kiosk operation](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Kiosk/WRITEUP.md), the chain was a sequence of permitted exceptions.
 
 * **Permitted interface:** The HTA kiosk under `mshta.exe` blocked local drive mounts, and RDS Group Policy denied `\\tsclient\share`. None of that stopped the kiosk's own native Print dialog. With Print, Find Printer, and `Ctrl+L`, the address bar launched `cmd.exe` as `vdiuser`. The escape used a dialog the kiosk still needed.
 * **Permitted channel:** Drive redirection was closed, so file transfer over RDP was unavailable. The operator used plain HTTP on port 8080 instead: a poller asked `/cmd` every 700 milliseconds, ran the returned command, and posted output to `/out`. The channel survived the RDP disconnects that kept killing one-shot shells and read Flag 1 from `C:\VDIData\flag1.txt`.
@@ -33,7 +33,7 @@ When a host looks locked down, list what it is still allowed to do and test each
 * **Inspect ACLs before writing exploits:** Unquoted paths, writable service directories, and writable DLL load paths are configuration mistakes. They are faster and quieter than a memory-corruption route.
 * **Follow the timer:** Any service or scheduled task that runs as a privileged account will load something from somewhere. Find the load path and check who can write to it.
 * **Read policy as text:** Complexity rules that match a literal string can be satisfied by a character substitution. Verify the rule's behavior rather than trusting its description.
-* **Keep the channel boring when the session is unstable:** Use the host's own built-in tools where application control blocks offensive binaries. In DarkHaven, the bridge existed because the session could not keep a mapped drive and could not keep a stable RDP connection.
+* **Keep the channel boring when the session is unstable:** Use the host's own built-in tools where application control blocks offensive binaries. On Kiosk, the bridge existed because the session could not keep a mapped drive and could not keep a stable RDP connection.
 
 ### 4. Defensive Application
 * **Allow-list the interface:** A kiosk should expose one application with no print wizard, help link, or file dialog that reaches the filesystem or a command interpreter. Remove the desktop and its shell paths rather than layering restrictions on top of them.

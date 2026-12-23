@@ -1,11 +1,11 @@
-| 📡 **[Mission Report](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/DarkHaven-VDI/WRITEUP.md)** | 🧠 **[Mental Model](../00-Mental-Models/The-Permitted-Exception.md)** |
+| 📡 **[Mission Report](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Kiosk/WRITEUP.md)** | 🧠 **[Mental Model](../00-Mental-Models/The-Permitted-Exception.md)** |
 
 # Syntropy Defense Protocol | [54nK4lP3x3]
 
-## 🛡️ Detection Engineering: DarkHaven VDI Artifacts
+## 🛡️ Detection Engineering: Kiosk Artifacts
 
 ### 1. Threat Context
-The [DarkHaven VDI Operation](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/DarkHaven-VDI/WRITEUP.md) began against a Windows VDI desktop at `10.1.57.119` (`EC2AMAZ-0536LUM`). The user landed over RDP as `vdiuser` inside an HTA kiosk. Local drive redirection was blocked and RDS Group Policy denied `\\tsclient\share`, so the operator escaped through a native Print dialog and ran the rest of the session through a small HTTP command bridge on port 8080.
+The [Kiosk Operation](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Kiosk/WRITEUP.md) began against a Windows VDI desktop at `10.1.57.119` (`EC2AMAZ-0536LUM`). The user landed over RDP as `vdiuser` inside an HTA kiosk. Local drive redirection was blocked and RDS Group Policy denied `\\tsclient\share`, so the operator escaped through a native Print dialog and ran the rest of the session through a small HTTP command bridge on port 8080.
 
 The observable sequence:
 * The HTA kiosk (`mshta.exe`) exposed a native Print dialog. Print, Find Printer, and `Ctrl+L` launched `cmd.exe` as `vdiuser`.
@@ -53,7 +53,7 @@ tags:
 ---
 
 ### 3. Endpoint Detection (Sigma): Command Shell From a Print Dialog Chain
-**Logic:** The DarkHaven escape used the kiosk's Print dialog. `rundll32.exe` loading `printui.dll` or an Explorer-hosted print wizard that then spawns `cmd.exe` has no place in a single-application kiosk. Scope this rule to kiosk and VDI host groups so normal desktop printing does not flood the alert queue.
+**Logic:** The Kiosk escape used the kiosk's Print dialog. `rundll32.exe` loading `printui.dll` or an Explorer-hosted print wizard that then spawns `cmd.exe` has no place in a single-application kiosk. Scope this rule to kiosk and VDI host groups so normal desktop printing does not flood the alert queue.
 
 ```yaml
 title: Command Shell Spawned From Print Dialog Host
@@ -212,7 +212,7 @@ tags:
     - attack.t1098
 ```
 
-Alert specifically on additions to **Administrators**, **Remote Management Users**, and **Remote Desktop Users** within the same short window. That combination grants an operator durable remote access. On DarkHaven, the creation came from the `Administrator` task context, so baseline the expected actors on each image.
+Alert specifically on additions to **Administrators**, **Remote Management Users**, and **Remote Desktop Users** within the same short window. That combination grants an operator durable remote access. On Kiosk, the creation came from the `Administrator` task context, so baseline the expected actors on each image.
 
 ---
 
@@ -252,7 +252,7 @@ Baseline the members of Administrators, Remote Management Users, and Remote Desk
 **Logic:** The bridge used plain HTTP on port 8080 from the VDI desktop to the operator's VPN address. The poller asked for `/cmd` every 700 milliseconds and posted results to `/out`. A kiosk or VDI host should not originate regular small HTTP requests to an unapproved address.
 
 ```bash
-# Save as: darkhaven-vdi.rules
+# Save as: kiosk.rules
 alert tcp $HOME_NET any -> $EXTERNAL_NET 8080 (msg:"Syntropy-Detection: Possible HTTP Command Bridge Poll"; flow:to_server,established; content:"GET"; http_method; content:"/cmd"; http_uri; nocase; metadata:service http; sid:1000020; rev:1;)
 alert tcp $HOME_NET any -> $EXTERNAL_NET 8080 (msg:"Syntropy-Detection: Possible HTTP Command Bridge Output"; flow:to_server,established; content:"POST"; http_method; content:"/out"; http_uri; nocase; metadata:service http; sid:1000021; rev:1;)
 ```
