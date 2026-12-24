@@ -30,6 +30,7 @@ Every engagement documented here follows the **Reporter Protocol**, emphasizing 
 | **[Staged](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Staged/WRITEUP.md)** | 🪟/🐧 | `Medium` | [The Inherited Trust](00-Mental-Models/The-Inherited-Trust.md) | [Staged Artifacts](02-Detection-Engineering/Detection-Staged-Artifacts.md) |
 | **[Queued](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Queued/README.md)** | ☁️/🐧 | `Medium` | [The Ambient Credential](00-Mental-Models/The-Ambient-Credential.md) | [Queued Artifacts](02-Detection-Engineering/Detection-Queued-Artifacts.md) |
 | **[Kiosk](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Kiosk/WRITEUP.md)** | 🪟 | `Medium` | [The Permitted Exception](00-Mental-Models/The-Permitted-Exception.md) | [Kiosk Artifacts](02-Detection-Engineering/Detection-Kiosk-Artifacts.md) |
+| **[Shadowgate-2](https://github.com/Sanka1pp/HackNotes/blob/main/HackSmarter/Shadowgate-2/WRITEUP.md)** | 🪟 | `Hard` | [ADCS-ESC3-Enrollment-Agent-Trust](00-Mental-Models/ADCS-ESC3-Enrollment-Agent-Trust.md) | [Detection-Shadowgate-2-Artifacts](02-Detection-Engineering/Detection-Shadowgate-2-Artifacts.md) |
 
 *HackSmarter Labs writeups are archived in [HackNotes](https://github.com/Sanka1pp/HackNotes). The Staged, Queued, and Kiosk entries above link directly to their reports there.*
 
